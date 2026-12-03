@@ -1,12 +1,14 @@
 #include <stdio.h>
+#include <limits.h>
 
-#define INF 9999
-#define V 5
+#define INF LLONG_MAX
+#define MAX 100
 
-void dijkstra(int graph[V][V], int src)
+void dijkstra(int graph[MAX][MAX], int V, int src)
 {
-    int dist[V], visited[V];
-    int i, j, min, u;
+    long long dist[MAX], min;
+    int visited[MAX];
+    int i, j, u;
 
     for (i = 0; i < V; i++)
     {
@@ -19,6 +21,7 @@ void dijkstra(int graph[V][V], int src)
     for (i = 0; i < V - 1; i++)
     {
         min = INF;
+        u = -1;
 
         for (j = 0; j < V; j++)
         {
@@ -29,11 +32,14 @@ void dijkstra(int graph[V][V], int src)
             }
         }
 
+        if (u == -1)
+            break;
+
         visited[u] = 1;
 
         for (j = 0; j < V; j++)
         {
-            if (!visited[j] && graph[u][j] &&
+            if (!visited[j] && graph[u][j] > 0 &&
                 dist[u] + graph[u][j] < dist[j])
             {
                 dist[j] = dist[u] + graph[u][j];
@@ -44,20 +50,51 @@ void dijkstra(int graph[V][V], int src)
     printf("Vertex\tDistance\n");
 
     for (i = 0; i < V; i++)
-        printf("%d\t%d\n", i, dist[i]);
+    {
+        if (dist[i] == INF)
+            printf("%d\tINF\n", i);
+        else
+            printf("%d\t%lld\n", i, dist[i]);
+    }
 }
 
 int main()
 {
-    int graph[V][V] = {
-        {0, 10, 0, 0, 5},
-        {10, 0, 1, 0, 2},
-        {0, 1, 0, 4, 0},
-        {0, 0, 4, 0, 3},
-        {5, 2, 0, 3, 0}
-    };
+    int graph[MAX][MAX];
+    int V, src;
 
-    dijkstra(graph, 0);
+    printf("Enter number of vertices: ");
+    scanf("%d", &V);
+
+    if (V <= 0 || V > MAX)
+        return 0;
+
+    printf("Enter adjacency matrix (0 for no edge):\n");
+
+    for (int i = 0; i < V; i++)
+    {
+        for (int j = 0; j < V; j++)
+        {
+            scanf("%d", &graph[i][j]);
+
+            if (graph[i][j] < 0)
+            {
+                printf("Negative weights are not allowed\n");
+                return 0;
+            }
+        }
+    }
+
+    printf("Enter source vertex: ");
+    scanf("%d", &src);
+
+    if (src < 0 || src >= V)
+    {
+        printf("Invalid source vertex\n");
+        return 0;
+    }
+
+    dijkstra(graph, V, src);
 
     return 0;
 }
