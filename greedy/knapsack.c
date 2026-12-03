@@ -7,7 +7,7 @@ int main(){
     float r[100];
     int i, n;
     int M = 100;
-    int P = 0;
+    float P = 0;
 
     printf("Enter the number of elements: ");
     scanf("%d", &n);
@@ -35,7 +35,12 @@ int main(){
         }
 
         else{
-            P = p[i] + ((float)M / w[i]);
+            P = P + p[i] * ((float)M / w[i]);
+            break;
         }
     }
+
+    printf("Maximum profit = %.2f\n", P);
+
+    return 0;
 }
