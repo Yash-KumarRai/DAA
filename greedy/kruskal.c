@@ -1,7 +1,6 @@
-
 #include <stdio.h>
 
-int parent[4];
+int parent[100];
 
 int find(int i) {
     while (parent[i] != i)
@@ -11,16 +10,33 @@ int find(int i) {
 }
 
 int main() {
-    int edges[5][3] = {
-        {0, 1, 2},
-        {0, 2, 6},
-        {1, 2, 3},
-        {1, 3, 8},
-        {2, 3, 5}
-    };
-
-    int V = 4, E = 5;
+    int edges[100][3];
+    int V, E;
     int cost = 0, count = 0;
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &V);
+
+    printf("Enter number of edges: ");
+    scanf("%d", &E);
+
+    if (V <= 0 || V > 100 || E < 0 || E > 100) {
+        printf("Invalid input\n");
+        return 0;
+    }
+
+    printf("Enter source, destination and weight:\n");
+
+    for (int i = 0; i < E; i++) {
+        scanf("%d %d %d", &edges[i][0],
+              &edges[i][1], &edges[i][2]);
+
+        if (edges[i][0] < 0 || edges[i][0] >= V ||
+            edges[i][1] < 0 || edges[i][1] >= V) {
+            printf("Invalid vertex\n");
+            return 0;
+        }
+    }
 
     for (int i = 0; i < V; i++)
         parent[i] = i;
@@ -36,6 +52,8 @@ int main() {
             }
         }
     }
+
+    printf("Selected edges:\n");
 
     for (int i = 0; i < E && count < V-1; i++) {
         int u = edges[i][0];
@@ -54,7 +72,10 @@ int main() {
         }
     }
 
-    printf("Minimum Cost: %d\n", cost);
+    if (count == V-1)
+        printf("Minimum Cost: %d\n", cost);
+    else
+        printf("MST not possible: Graph is disconnected\n");
 
     return 0;
 }
