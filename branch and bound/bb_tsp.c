@@ -2,9 +2,10 @@
 #include <limits.h>
 
 int cost[20][20], visited[20];
-int n, minCost = INT_MAX;
+int n;
+long long minCost = LLONG_MAX;
 
-void tsp(int city, int count, int total)
+void tsp(int city, int count, long long total)
 {
     if (total >= minCost)
         return;
@@ -35,21 +36,27 @@ void tsp(int city, int count, int total)
 int main()
 {
     printf("Enter number of cities: ");
-    scanf("%d", &n);
+
+    if (scanf("%d", &n) != 1 || n < 1 || n > 12)
+        return 1;
 
     printf("Enter non-negative cost matrix:\n");
 
     for (int i = 0; i < n; i++)
     {
         for (int j = 0; j < n; j++)
-            scanf("%d", &cost[i][j]);
+        {
+            if (scanf("%d", &cost[i][j]) != 1 ||
+                cost[i][j] < 0)
+                return 1;
+        }
     }
 
     visited[0] = 1;
 
     tsp(0, 1, 0);
 
-    printf("Minimum cost = %d\n", minCost);
+    printf("Minimum cost = %lld\n", minCost);
 
     return 0;
 }
