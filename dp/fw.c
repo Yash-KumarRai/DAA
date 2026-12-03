@@ -1,17 +1,35 @@
-
 #include <stdio.h>
+#include <limits.h>
 
-#define V 4
-#define INF 99999
+#define INF LLONG_MAX
+#define MAX 100
 
 int main() {
 
-    int dist[V][V] = {
-        {0,   3,   7,   INF},
-        {INF, 0,   2,   INF},
-        {INF, INF, 0,   1},
-        {2,   INF, INF, 0}
-    };
+    int V, w;
+    long long dist[MAX][MAX];
+
+    printf("Enter number of vertices: ");
+    scanf("%d", &V);
+
+    if (V <= 0 || V > MAX)
+        return 0;
+
+    printf("Enter adjacency matrix (99999 for no edge):\n");
+
+    for (int i = 0; i < V; i++) {
+        for (int j = 0; j < V; j++) {
+            scanf("%d", &w);
+
+            if (w == 99999)
+                dist[i][j] = INF;
+            else
+                dist[i][j] = w;
+
+            if (i == j && dist[i][j] > 0)
+                dist[i][j] = 0;
+        }
+    }
 
     for (int k = 0; k < V; k++) {
         for (int i = 0; i < V; i++) {
@@ -24,6 +42,11 @@ int main() {
                     dist[i][j] = dist[i][k] + dist[k][j];
                 }
             }
+
+            if (dist[i][i] < 0) {
+                printf("Negative weight cycle detected\n");
+                return 0;
+            }
         }
     }
 
@@ -35,7 +58,7 @@ int main() {
             if (dist[i][j] == INF)
                 printf("INF\t");
             else
-                printf("%d\t", dist[i][j]);
+                printf("%lld\t", dist[i][j]);
         }
 
         printf("\n");
