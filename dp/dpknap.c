@@ -8,11 +8,32 @@ int max(int a, int b) {
 }
 
 int main() {
-    int wt[] = {2, 3, 4};
-    int profit[] = {30, 40, 60};
+    int wt[100], profit[100];
+    int n, W;
 
-    int n = 3;
-    int W = 5;
+    printf("Enter number of items: ");
+    scanf("%d", &n);
+
+    if (n <= 0 || n > 100)
+        return 0;
+
+    printf("Enter knapsack capacity: ");
+    scanf("%d", &W);
+
+    if (W < 0 || W > 1000)
+        return 0;
+
+    printf("Enter weights: ");
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &wt[i]);
+
+        if (wt[i] <= 0)
+            return 0;
+    }
+
+    printf("Enter profits: ");
+    for (int i = 0; i < n; i++)
+        scanf("%d", &profit[i]);
 
     int dp[n+1][W+1];
 
