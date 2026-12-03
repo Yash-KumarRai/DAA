@@ -5,7 +5,8 @@ int main(){
     int p[100];
     int w[100];
     float r[100];
-    int i, n;
+    int i, j, n, temp;
+    float t;
     int M = 100;
     float P = 0;
 
@@ -26,6 +27,24 @@ int main(){
 
     for (i = 0; i < n; i++){
         r[i] = (float)p[i]/w[i];
+    }
+
+    for (i = 0; i < n-1; i++){
+        for (j = i+1; j < n; j++){
+            if (r[i] < r[j]){
+                t = r[i];
+                r[i] = r[j];
+                r[j] = t;
+
+                temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+
+                temp = w[i];
+                w[i] = w[j];
+                w[j] = temp;
+            }
+        }
     }
 
     for (i = 0; i < n; i++){
