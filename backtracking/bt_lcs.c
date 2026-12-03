@@ -21,10 +21,14 @@ int lcs(int i, int j)
 int main()
 {
     printf("Enter first string: ");
-    scanf("%99s", a);
+
+    if (scanf("%99s", a) != 1)
+        return 1;
 
     printf("Enter second string: ");
-    scanf("%99s", b);
+
+    if (scanf("%99s", b) != 1)
+        return 1;
 
     m = strlen(a);
     n = strlen(b);
