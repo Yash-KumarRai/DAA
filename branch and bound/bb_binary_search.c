@@ -2,21 +2,21 @@
 #include <limits.h>
 
 int freq[20], n;
-int minCost = INT_MAX;
+long long minCost = LLONG_MAX;
 
 struct Node
 {
     int low, high, level;
 };
 
-void obst(struct Node pending[], int count, int cost)
+void obst(struct Node pending[], int count, long long cost)
 {
-    int bound = cost;
+    long long bound = cost;
 
     for (int i = 0; i < count; i++)
     {
         for (int j = pending[i].low; j <= pending[i].high; j++)
-            bound += freq[j] * pending[i].level;
+            bound += 1LL * freq[j] * pending[i].level;
     }
 
     if (bound >= minCost)
@@ -50,25 +50,30 @@ void obst(struct Node pending[], int count, int cost)
             {root + 1, current.high, current.level + 1};
         }
 
-        obst(next, k, cost + freq[root] * current.level);
+        obst(next, k, cost + 1LL * freq[root] * current.level);
     }
 }
 
 int main()
 {
     printf("Enter number of keys: ");
-    scanf("%d", &n);
+
+    if (scanf("%d", &n) != 1 || n < 1 || n > 20)
+        return 1;
 
     printf("Enter non-negative frequencies of sorted keys: ");
 
     for (int i = 0; i < n; i++)
-        scanf("%d", &freq[i]);
+    {
+        if (scanf("%d", &freq[i]) != 1 || freq[i] < 0)
+            return 1;
+    }
 
     struct Node pending[20] = {{0, n - 1, 1}};
 
     obst(pending, 1, 0);
 
-    printf("Minimum search cost = %d\n", minCost);
+    printf("Minimum search cost = %lld\n", minCost);
 
     return 0;
 }
