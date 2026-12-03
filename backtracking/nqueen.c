@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 int board[100], n;
+int count = 0;
 
 int isSafe(int row, int col)
 {
@@ -13,6 +14,7 @@ int isSafe(int row, int col)
             return 0;
         }
     }
+
     return 1;
 }
 
@@ -20,6 +22,10 @@ void nQueen(int row)
 {
     if (row == n)
     {
+        count++;
+
+        printf("Solution %d:\n", count);
+
         for (int i = 0; i < n; i++)
         {
             for (int j = 0; j < n; j++)
@@ -31,6 +37,7 @@ void nQueen(int row)
             }
             printf("\n");
         }
+
         printf("\n");
         return;
     }
@@ -51,14 +58,21 @@ void nQueen(int row)
 int main()
 {
     printf("Enter number of queens: ");
-    scanf("%d", &n);
 
-    if (n < 1 || n > 100)
+    if (scanf("%d", &n) != 1 || n < 1 || n > 12)
+    {
+        printf("Invalid number of queens\n");
         return 1;
+    }
 
     printf("Possible solutions:\n");
 
     nQueen(0);
+
+    if (count == 0)
+        printf("No solution exists\n");
+    else
+        printf("Total solutions: %d\n", count);
 
     return 0;
 }
