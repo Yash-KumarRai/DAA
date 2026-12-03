@@ -4,12 +4,17 @@
 int main()
 {
     char text[100], pattern[100];
+    int found = 0;
 
     printf("Enter text: ");
-    scanf("%99s", text);
+
+    if (scanf("%99s", text) != 1)
+        return 1;
 
     printf("Enter pattern: ");
-    scanf("%99s", pattern);
+
+    if (scanf("%99s", pattern) != 1)
+        return 1;
 
     int n = strlen(text);
     int m = strlen(pattern);
@@ -25,8 +30,14 @@ int main()
         }
 
         if (j == m)
+        {
             printf("Pattern found at index %d\n", i);
+            found = 1;
+        }
     }
+
+    if (found == 0)
+        printf("Pattern not found\n");
 
     return 0;
 }
