@@ -1,18 +1,13 @@
 #include <stdio.h>
 #include <limits.h>
 
-#define N 4
+#define MAX 15
 
-int graph[N][N] = {
-    {0, 10, 15, 20},
-    {10, 0, 35, 25},
-    {15, 35, 0, 30},
-    {20, 25, 30, 0}
-};
+int N;
+int graph[MAX][MAX];
+long long dp[1 << MAX][MAX];
 
-int dp[1 << N][N];
-
-int tsp(int mask, int pos) {
+long long tsp(int mask, int pos) {
 
     if (mask == (1 << N) - 1)
         return graph[pos][0];
@@ -20,14 +15,14 @@ int tsp(int mask, int pos) {
     if (dp[mask][pos] != -1)
         return dp[mask][pos];
 
-    int ans = INT_MAX;
+    long long ans = LLONG_MAX;
 
     for (int city = 0; city < N; city++) {
 
         if ((mask & (1 << city)) == 0) {
 
-            int cost = graph[pos][city] +
-                       tsp(mask | (1 << city), city);
+            long long cost = graph[pos][city] +
+                             tsp(mask | (1 << city), city);
 
             if (cost < ans)
                 ans = cost;
@@ -39,13 +34,30 @@ int tsp(int mask, int pos) {
 
 int main() {
 
+    printf("Enter number of cities: ");
+    scanf("%d", &N);
+
+    if (N <= 0 || N > MAX)
+        return 0;
+
+    printf("Enter cost matrix:\n");
+
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            scanf("%d", &graph[i][j]);
+
+            if (graph[i][j] < 0)
+                return 0;
+        }
+    }
+
     for (int i = 0; i < (1 << N); i++) {
         for (int j = 0; j < N; j++) {
             dp[i][j] = -1;
         }
     }
 
-    printf("Minimum Cost: %d\n", tsp(1, 0));
+    printf("Minimum Cost: %lld\n", tsp(1, 0));
 
     return 0;
 }
